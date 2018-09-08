@@ -6,10 +6,8 @@
 
 /* @flow */
 
-function gtag() {
-  window.dataLayer.push(arguments);
+export function gtag() {
+  if (window !== undefined && window.config.gaTrackingId) {
+    window.dataLayer.push(arguments);
+  }
 }
-
-function noop() {}
-
-export default (window.config.gaTrackingId ? gtag : noop);

@@ -47,22 +47,4 @@ export default [
       chunks: ['about'],
     }),
   },
-  {
-    path: '/privacy',
-    query: graphql`
-      query pagesPrivacyQuery {
-        ...Layout
-      }
-    `,
-    components: () => [import(/* webpackChunkName: 'privacy' */ './Privacy')],
-    render: ([Privacy], data) => ({
-      title: 'Privacy Policy • React Starter Kit for Firebase',
-      component: (
-        <Layout data={data}>
-          <Privacy data={data} />
-        </Layout>
-      ),
-      chunks: ['privacy'],
-    }),
-  },
 ];
